@@ -1,0 +1,27 @@
+{
+  "name": "tiktok-clone",
+  "version": "1.0.0",
+  "description": "Fullstack TikTok clone project",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && nodemon server.js",
+    "client": "cd client && npm start"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "axios": "^1.10.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.10",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.8"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

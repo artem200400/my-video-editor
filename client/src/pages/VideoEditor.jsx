@@ -13,7 +13,9 @@ const FILTERS = [
 ];
 
 export default function VideoEditor() {
-  const { id: tempId } = useParams();
+
+  const { tempId } = useParams();
+
   const { state } = useLocation(); // { previewUrl }
   const navigate = useNavigate();
 
@@ -23,6 +25,7 @@ export default function VideoEditor() {
 
   const [previewUrl, setPreviewUrl] = useState(state?.previewUrl || '');
   const [renderedPath, setRenderedPath] = useState('');
+  
   const hasRendered = !!renderedPath;
 
   const [duration, setDuration] = useState(0);
@@ -95,6 +98,7 @@ export default function VideoEditor() {
       const { renderedUrl, renderedPath } = res.data;
       setRenderedPath(renderedPath);
       setPreviewUrl(`http://localhost:5000${renderedUrl}`);
+      
 
       setIsPlaying(false);
       const v = videoRef.current;

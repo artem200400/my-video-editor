@@ -28,7 +28,8 @@ function App() {
         <Route path="/user/:id" element={<UserProfile />} />
         <Route path="/video/:id" element={<VideoView />} />
          <Route path="/editor" element={<VideoEditor />} />
-<Route path="/editor/:tempId" element={<VideoEditor />} />
+        <Route path="/editor/:tempId" element={<VideoEditor />} />
+        <Route path="/:tempId/renderedUrl" element={<VideoEditor />} />
 
         {/* Будь-який невідомий шлях → перенаправлення на "/" */}
         <Route path="*" element={<Navigate to="/" />} />

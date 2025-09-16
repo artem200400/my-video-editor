@@ -44,29 +44,35 @@ export default function Upload() {
     }
   };
 
-// після вибору файлу та upload-temp
+// Upload.jsx (додай цю кнопку та хендлер поруч із "Викласти")
 const handleToEditor = async () => {
+  if (!file) return alert('Спочатку вибери відео');
   const token = localStorage.getItem('token');
-  if (!file) return alert('Спочатку оберіть відео');
+  if (!token) return navigate('/login');
 
-  const fd = new FormData();
-  fd.append('video', file);
+  try {
+    const fd = new FormData();
+    fd.append('video', file);
 
-  const res = await axios.post('http://localhost:5000/api/videos/upload-temp', fd, {
-    headers: { Authorization: token }
-  });
+    const res = await axios.post(
+      'http://localhost:5000/api/videos/upload-temp',
+      fd,
+      { headers: { Authorization: token } }
+    );
 
-  const tempId = res.data.tempId;
-  const blobUrl = URL.createObjectURL(file);
+    const { tempId } = res.data;
+    // збережемо про всяк випадок (щоб пережити F5)
+    localStorage.setItem('tmpId', tempId);
 
-  // збережемо, щоб не зникло після refresh
-  sessionStorage.setItem(`preview:${tempId}`, blobUrl);
-
-  // і передамо через state
-  navigate(`/editor/${tempId}`, { state: { previewUrl: blobUrl } });
+    const previewUrl = URL.createObjectURL(file);
+    // Переходимо ТУДИ, де редактор чекає tempId в URL
+    navigate(`/editor/${tempId}`, { state: { previewUrl, tempId } });
+  } catch (e) {
+    console.error(e);
+    alert('Не вдалось завантажити тимчасове відео');
+  }
 };
 
-    
   
 
   return (
